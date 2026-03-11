@@ -4,3 +4,4 @@ torchvision
 numpy
 Pillow
 scikit-image
+gdown

@@ -12,6 +12,8 @@ from PIL import Image
 import torchvision.transforms as transforms
 from pathlib import Path
 import tempfile
+import os
+import gdown
 
 # ─────────────────────────────────────────────────────────────
 # Configuration (must match training config)
@@ -433,6 +435,10 @@ def main():
     # Load model (with caching)
     @st.cache_resource
     def get_model(path, dev):
+        if not os.path.exists(path) and path == "mae_final.pth":
+            file_id = '11m2eHyHiq5jneo3vq5k6Tn-RuJxNX-xW'
+            url = f'https://drive.google.com/uc?id={file_id}'
+            gdown.download(url, path, quiet=False)
         return load_model(path, device=dev)
     
     with st.spinner(f"Loading model: {model_filename}..."):
